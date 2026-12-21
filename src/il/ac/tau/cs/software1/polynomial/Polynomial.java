@@ -129,8 +129,15 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		int degree = this.getDegree();
+		if (degree == 0) {
+			return new Polynomial();
+		}
+		double[] newCoefficients = new double[degree];
+		for (int i = 0; i < degree; i++) {
+			newCoefficients[i] = this.getCoefficient(i + 1) * (i + 1);
+		}
+		return new Polynomial(newCoefficients);
 	}
 
 	/*
@@ -139,7 +146,8 @@ public class Polynomial {
 	 * is 0, and the value of the second derivative at x is not 0.
 	 */
 	public boolean isExtrema(double x) {
-		// TODO (Question 6): implement
-		return false;
+		Polynomial firstDerivative = this.getFirstDerivation();
+		Polynomial secondDerivative = firstDerivative.getFirstDerivation();
+		return firstDerivative.computePolynomial(x) == 0.0 && secondDerivative.computePolynomial(x) != 0.0;
 	}
 }
