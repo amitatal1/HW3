@@ -82,8 +82,12 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+		int maxDegree = Math.max(this.getDegree(), polynomial.getDegree());
+		double[] newCoefficients = new double[maxDegree + 1];
+		for (int i = 0; i <= maxDegree; i++) {
+			newCoefficients[i] = this.getCoefficient(i) + polynomial.getCoefficient(i);
+		}
+		return new Polynomial(newCoefficients);
 	}
 
 	/*
@@ -92,16 +96,29 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		if (a == 0.0) {
+			return new Polynomial();
+		}
+		int degree = this.getDegree();
+		double[] newCoefficients = new double[degree + 1];
+		for (int i = 0; i <= degree; i++) {
+			newCoefficients[i] = this.getCoefficient(i) * a;
+		}
+		return new Polynomial(newCoefficients);
 	}
 
 	/*
 	 * Returns the value of this polynomial for the given x.
 	 */
 	public double computePolynomial(double x) {
-		// TODO (Question 4): implement
-		return 0.0;
+		double result = 0.0;
+		double powerOfX = 1.0; // x^0
+		int degree = this.getDegree();
+		for (int i = 0; i <= degree; i++) {
+			result += this.getCoefficient(i) * powerOfX;
+			powerOfX = powerOfX * x;
+		}
+		return result;
 	}
 
 	/*
